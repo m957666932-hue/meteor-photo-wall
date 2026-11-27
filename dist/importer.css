@@ -1,0 +1,63 @@
+#photo-import-open{position:fixed;z-index:14;top:max(24px,env(safe-area-inset-top));right:max(28px,env(safe-area-inset-right));display:flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid rgb(209 221 248 / .24);border-radius:24px;background:rgb(7 12 25 / .68);backdrop-filter:blur(12px);color:#dce5f5;font:400 12px/1.5 system-ui,sans-serif;letter-spacing:.1em;cursor:pointer;transition:background .2s,border-color .2s}
+#photo-import-open>span{font-size:18px;line-height:1;font-weight:300;color:#b4c7ed}
+#photo-import-open:hover{background:rgb(22 31 52 / .86);border-color:rgb(209 221 248 / .5)}
+#photo-import-open:focus-visible{outline:1px solid #c1d4f4;outline-offset:5px}
+body.story-open #photo-import-open{display:none}
+body.import-open #cursor{opacity:0!important}
+#photo-import{width:min(820px,calc(100vw - 36px));max-width:none;max-height:calc(100dvh - 40px);margin:auto;padding:0;border:1px solid rgb(170 193 229 / .22);border-radius:20px;overflow:hidden;color:#e1e7f3;background:linear-gradient(145deg,#101726,#070c15 70%);box-shadow:0 28px 120px #0009;font:400 13px/1.6 system-ui,sans-serif}
+#photo-import::backdrop{background:rgb(1 3 9 / .8);backdrop-filter:blur(7px)}
+#photo-import[open]{display:flex;flex-direction:column}
+#photo-import button,#photo-import input,#photo-import textarea,#photo-import select{font:inherit}
+#photo-import button,#photo-import a{touch-action:manipulation}
+#photo-import [hidden]{display:none!important}
+.import-header{position:relative;padding:27px 30px 19px;border-bottom:1px solid rgb(197 211 237 / .1);flex:0 0 auto}
+.import-eyebrow{margin:0 0 9px;color:#8298be;font:9px/1.4 var(--mono);letter-spacing:.25em}
+.import-header h2{margin:0;font:400 25px/1.5 var(--serif),"Songti SC","SimSun",serif;letter-spacing:.06em;color:#e2e9f5}
+#import-intro{margin:10px 0 0;color:#94a2b9;font-size:12px;line-height:1.8;padding-right:10px}
+#import-close{position:absolute;right:20px;top:22px;width:34px;height:34px;padding:0;border:1px solid rgb(197 211 237 / .16);border-radius:50%;background:none;font:24px/1 var(--serif);color:#adbad0;cursor:pointer}
+#photo-import-form{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.import-content{padding:16px 30px 24px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#33435d transparent;min-height:0}
+#import-status{margin:0 0 13px;font-size:12px;color:#a8b8d2;line-height:1.7}
+.import-note{margin:0 0 16px;padding:9px 12px;border-left:2px solid #677fa4;background:#718ab00b;font-size:11px;color:#97a9c5;line-height:1.8}
+.import-story-fields{display:grid;grid-template-columns:1fr;gap:15px;margin-bottom:20px}
+.import-story-fields:has(#import-target-label:not([hidden])){grid-template-columns:1fr 1fr}
+#photo-import label{display:flex;flex-direction:column;gap:7px;min-width:0;color:#9dacbf;font-size:11px}
+#photo-import input:not([type=file]),#photo-import textarea,#photo-import select{width:100%;min-width:0;border:1px solid rgb(170 193 229 / .18);border-radius:7px;background:#070c15a6;color:#e1e7f3;padding:9px 11px;outline:none;font-size:12px;line-height:1.5;transition:border-color .2s}
+#photo-import input:focus,#photo-import textarea:focus,#photo-import select:focus{border-color:#879fc6}
+#photo-import input::placeholder,#photo-import textarea::placeholder{color:#64758f}
+#photo-import input[readonly]{color:#9dacbf}
+#photo-import textarea{resize:vertical;min-height:66px;max-height:180px}
+.import-picker{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 18px;border:1px dashed rgb(170 193 229 / .26);border-radius:10px;background:rgb(132 155 195 / .025)}
+.import-picker strong{font-size:13px;font-weight:400;color:#d5dfef;letter-spacing:.025em}
+#import-capacity{font-size:11px;line-height:1.7;color:#8495af;margin:5px 0 0}
+#import-choose{flex-shrink:0;border:1px solid rgb(170 193 229 / .24);border-radius:7px;padding:8px 13px;background:#1b2841;color:#dce5f5;cursor:pointer;font-size:12px}
+.import-size-note{margin:10px 0 0;color:#7488a6;font-size:10px;line-height:1.8}
+#import-error{margin:15px 0 0;padding:10px 12px;background:#b5816e12;border:1px solid #e8b7a526;border-radius:7px;color:#e6bdae;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+#import-photos{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.import-photo{position:relative;display:grid;grid-template-columns:126px minmax(0,1fr);gap:17px;align-items:start;padding:15px;border:1px solid rgb(170 193 229 / .14);border-radius:10px;background:#05091350}
+.import-photo-media{position:relative;min-width:0}
+.import-photo-media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px;background:#0b1322}
+.import-photo-number{position:absolute;left:6px;top:6px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#050913c9;color:#d8e3f5;font:10px/1 var(--mono)}
+.import-photo-actions{display:flex;justify-content:space-between;gap:5px;margin-top:9px}
+.import-photo-actions button{border:1px solid rgb(170 193 229 / .18);border-radius:5px;background:none;padding:3px 8px;color:#9baccc;cursor:pointer;min-width:30px;font-size:11px!important}
+.import-photo-actions button[data-action=remove]{margin-left:auto;color:#c2a9a3}
+.import-photo-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:10px 12px;min-width:0}
+.import-photo-fields label:last-child{grid-column:1/-1}
+#import-empty{margin:25px 0 10px;text-align:center;color:#64758d;font:13px/1.9 var(--serif),"Songti SC",serif;letter-spacing:.04em}
+.import-footer{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 30px;border-top:1px solid rgb(197 211 237 / .1);background:#080e18}
+.import-footer>div{display:flex;gap:10px;margin-left:auto}
+#import-progress{margin:0;font-size:11px;line-height:1.6;color:#96a9c8}
+#import-save,#import-cancel{border:1px solid rgb(170 193 229 / .2);border-radius:7px;padding:9px 15px;cursor:pointer;white-space:nowrap;font-size:12px!important;letter-spacing:.025em}
+#import-cancel{background:none;color:#9aabc6}
+#import-save{background:#c4d3ed;color:#15213a;border-color:#c4d3ed}
+#photo-import button:disabled{opacity:.38;cursor:default}
+#photo-import button:focus-visible,#photo-import a:focus-visible{outline:1px solid #c1d4f4;outline-offset:4px}
+#import-success{padding:36px 30px 42px;text-align:center;overflow:auto}
+.import-success-mark{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 18px;border:1px solid #8aa5ce55;border-radius:50%;color:#bfd3ef;font-size:23px}
+#import-success h3{margin:0;color:#dce6f7;font:400 24px/1.6 var(--serif),"Songti SC",serif;letter-spacing:.04em}
+#import-result{margin:12px auto 26px;color:#9eafca;font-size:13px;max-width:42ch;overflow-wrap:anywhere}
+#import-success>div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#import-success a{display:inline-block;padding:10px 19px;border:1px solid #8aa5ce55;border-radius:7px;color:#bdcee9;text-decoration:none;font-size:12px}
+#import-success a:first-child{background:#c4d3ed;color:#15213a;border-color:#c4d3ed}
+@media(max-width:700px){#photo-import-open{top:max(23px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));padding:7px 11px;font-size:11px;gap:5px}body:not(.story-open) #couple-identity{max-width:calc(100vw - 176px)}#photo-import{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border-radius:15px}.import-header{padding:22px 20px 16px}.import-header h2{font-size:22px}#import-close{right:15px;top:17px}.import-content{padding:15px 18px 20px}.import-footer{padding:14px 18px;flex-wrap:wrap}.import-story-fields:has(#import-target-label:not([hidden])){grid-template-columns:1fr}.import-picker{padding:14px 12px;gap:10px}.import-picker strong{font-size:12px}#import-choose{padding:7px 10px;font-size:11px}.import-photo{grid-template-columns:86px minmax(0,1fr);gap:12px;padding:12px}.import-photo-fields{grid-template-columns:1fr;gap:9px}.import-photo-fields label:last-child{grid-column:auto}.import-photo-actions{flex-wrap:wrap;justify-content:center;gap:5px}.import-photo-actions button{min-width:32px;padding:3px 8px}.import-photo-actions button[data-action=remove]{margin-left:0;flex-basis:100%}#photo-import input:not([type=file]),#photo-import textarea,#photo-import select{font-size:13px;padding:8px 9px}.import-size-note{font-size:10px}#import-success{padding:30px 20px 36px}}
+@media(prefers-reduced-motion:reduce){#photo-import-open,#photo-import input,#photo-import textarea,#photo-import select{transition:none}}

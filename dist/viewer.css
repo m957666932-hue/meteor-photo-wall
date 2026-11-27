@@ -1,0 +1,8 @@
+/* Keep the original layout while touch form fields stay at a readable size. */
+@media(pointer:coarse){
+  body[data-viewer="shared"] #photo-import input:not([type=file]),
+  body[data-viewer="shared"] #photo-import select,
+  body[data-viewer="shared"] #photo-import textarea,
+  body[data-viewer="shared"] #timeline-search,
+  body[data-viewer="shared"] #timeline-number{font-size:16px}
+}

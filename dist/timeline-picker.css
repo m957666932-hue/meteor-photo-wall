@@ -1,0 +1,55 @@
+#timeline-open{position:fixed;z-index:14;top:76px;right:max(28px,env(safe-area-inset-right));display:flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid rgb(209 221 248 / .18);border-radius:24px;background:rgb(7 12 25 / .58);backdrop-filter:blur(12px);color:#cbd8ee;font:400 12px/1.5 system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;transition:background .2s,border-color .2s}
+#timeline-open>span{font:400 20px/1 var(--serif);color:#b4c7ed}
+#timeline-open:hover{background:rgb(22 31 52 / .86);border-color:rgb(209 221 248 / .5)}
+#timeline-open:focus-visible{outline:1px solid #c1d4f4;outline-offset:5px}
+body.story-open #timeline-open{display:none}
+body.timeline-open #cursor,body.tracing #cursor{opacity:0!important}
+#timeline-picker{width:min(580px,calc(100vw - 36px));max-width:none;max-height:calc(100dvh - 44px);margin:auto;padding:0;border:1px solid rgb(170 193 229 / .22);border-radius:19px;overflow:hidden;color:#e1e7f3;background:linear-gradient(145deg,#101726,#070c15 70%);box-shadow:0 28px 120px #0009;font:400 13px/1.6 system-ui,sans-serif}
+#timeline-picker::backdrop{background:rgb(1 3 9 / .76);backdrop-filter:blur(7px)}
+#timeline-picker[open]{display:flex;flex-direction:column}
+#timeline-picker [hidden],#timeline-tracing[hidden]{display:none!important}
+.timeline-header{position:relative;padding:27px 28px 20px;border-bottom:1px solid rgb(197 211 237 / .1);flex:0 0 auto}
+.timeline-eyebrow{margin:0 0 9px;color:#8298be;font:9px/1.4 var(--mono);letter-spacing:.25em}
+.timeline-header h2{margin:0;font:400 25px/1.5 var(--serif),"Songti SC","SimSun",serif;letter-spacing:.06em;color:#e2e9f5}
+#timeline-close{position:absolute;right:19px;top:22px;width:34px;height:34px;padding:0;border:1px solid rgb(197 211 237 / .16);border-radius:50%;background:none;font:24px/1 var(--serif);color:#adbad0;cursor:pointer}
+#timeline-intro{margin:10px 0 0;color:#94a2b9;font-size:12px;line-height:1.8}
+.timeline-content{padding:21px 28px 22px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#33435d transparent;min-height:0}
+.timeline-search-label{display:block}
+#timeline-search,#timeline-number{width:100%;border:1px solid rgb(170 193 229 / .2);border-radius:8px;background:#070c15b0;color:#e1e7f3;padding:11px 13px;outline:none;font:400 12px/1.5 system-ui,sans-serif;transition:border-color .2s}
+#timeline-search:focus,#timeline-number:focus{border-color:#879fc6}
+#timeline-search::placeholder,#timeline-number::placeholder{color:#7486a1}
+#timeline-summary{margin:13px 0 15px;color:#8fa2c0;font-size:11px;letter-spacing:.025em}
+#timeline-demo{margin:-4px 0 15px;color:#9e96b4;font-size:11px}
+#timeline-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.timeline-choice{display:flex;align-items:center;gap:16px;width:100%;padding:13px;border:1px solid rgb(170 193 229 / .15);border-radius:11px;background:rgb(14 23 40 / .44);color:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.timeline-choice:hover{background:rgb(27 42 66 / .6);border-color:rgb(187 206 238 / .42)}
+.timeline-preview{display:block;flex:0 0 60px;width:60px;height:68px;overflow:hidden;border-radius:5px;background:linear-gradient(160deg,#455c82,#172a45 55%,#101723);position:relative}
+.timeline-preview::after{content:"";position:absolute;left:50%;top:10%;height:80%;width:1px;background:#b1c6eb5c;box-shadow:0 0 10px #9bb7ea33}
+.timeline-preview img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;opacity:.85}
+.timeline-choice-text{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.timeline-choice-text strong{color:#dbe5f6;font:400 17px/1.5 var(--serif),"Songti SC","SimSun",serif;overflow-wrap:anywhere}
+.timeline-choice-date{color:#9faecc;font:10px/1.7 var(--mono);overflow-wrap:anywhere}
+.timeline-choice-meta{color:#7186a7;font:10px/1.5 system-ui,sans-serif;letter-spacing:.035em}
+.timeline-choice-arrow{align-self:center;color:#a0b8dc;font-size:18px}
+#timeline-empty,#timeline-no-match{color:#8496b1;text-align:center;font-size:12px;line-height:1.9;padding:22px 10px}
+#timeline-empty p{margin:0 0 15px}
+#timeline-import{padding:9px 13px;border:1px solid #8aa5ce44;border-radius:7px;background:#1b2940;color:#c6d8f1;font:12px/1.5 system-ui,sans-serif;cursor:pointer}
+#timeline-number-details{margin-top:22px;border-top:1px solid rgb(197 211 237 / .1);padding-top:15px}
+#timeline-number-details summary{font-size:11px;color:#8397b8;cursor:pointer;letter-spacing:.025em}
+#timeline-number-form{padding-top:14px}
+#timeline-number-form label{display:flex;align-items:center;gap:9px;color:#a1b3cf;font-size:11px;margin-bottom:8px}
+#timeline-number-form label span{font:10px/1 var(--mono);color:#687e9f}
+#timeline-number-form>div{display:flex;gap:10px}
+#timeline-number-go{flex:0 0 auto;padding:9px 17px;border:1px solid #8aa5ce55;border-radius:7px;background:#1b2940;color:#cfdef5;font:12px/1.5 system-ui,sans-serif;cursor:pointer}
+#timeline-number-error{color:#c9a396;font-size:11px;margin:9px 0 0}
+.timeline-footer{flex:0 0 auto;border-top:1px solid rgb(197 211 237 / .08);padding:15px 28px 17px;color:#647a9b;font:11px/1.8 var(--serif),"Songti SC",serif;letter-spacing:.06em;text-align:center}
+#timeline-picker button:focus-visible,#timeline-picker summary:focus-visible,#timeline-cancel:focus-visible{outline:1px solid #c1d4f4;outline-offset:4px}
+#timeline-picker button:disabled,#timeline-picker input:disabled{opacity:.4;cursor:default}
+#timeline-tracing{position:fixed;z-index:16;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:22px;max-width:calc(100vw - 52px);padding:12px 15px 12px 18px;border:1px solid #a0bbdf30;border-radius:11px;background:#080f1de0;backdrop-filter:blur(14px);box-shadow:0 6px 35px #0004;font:11px/1.6 system-ui,sans-serif;color:#cfdef3}
+#timeline-tracing>div{display:flex;align-items:center;gap:10px;min-width:0}
+#timeline-tracing-text{margin:0;max-width:360px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.timeline-tracing-mark{flex:0 0 1px;width:1px;height:21px;background:linear-gradient(transparent,#c4d9fc,transparent);box-shadow:0 0 8px #9cb7ec66}
+#timeline-cancel{flex:0 0 auto;background:none;border:0;border-left:1px solid #9cb5db2b;padding:2px 0 2px 14px;color:#91a9ce;cursor:pointer;font:10px/1.6 system-ui,sans-serif;letter-spacing:.035em}
+body.story-open #timeline-tracing{display:none}
+@media(max-width:700px){#timeline-open{top:69px;right:max(20px,env(safe-area-inset-right));font-size:10px;padding:7px 11px;gap:6px}#timeline-open>span{font-size:17px}#timeline-picker{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border-radius:15px}.timeline-header{padding:22px 20px 17px}.timeline-header h2{font-size:22px}#timeline-close{right:15px;top:18px}.timeline-content{padding:18px 18px 20px}.timeline-choice{gap:12px;padding:11px}.timeline-preview{flex-basis:50px;width:50px;height:60px}.timeline-choice-text strong{font-size:16px}.timeline-choice-date{font-size:9px}.timeline-choice-meta{font-size:9px}.timeline-footer{padding:14px 18px;font-size:10px}#timeline-tracing{bottom:max(22px,env(safe-area-inset-bottom));gap:12px;padding:10px 12px;max-width:calc(100vw - 36px)}#timeline-tracing-text{max-width:190px;font-size:10px}#timeline-cancel{font-size:9px;padding-left:10px}}
+@media(prefers-reduced-motion:reduce){#timeline-open,.timeline-choice,#timeline-search,#timeline-number{transition:none}}

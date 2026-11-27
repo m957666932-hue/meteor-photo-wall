@@ -1,0 +1,39 @@
+{
+  "photos": [
+    {
+      "id": "local-test-01",
+      "src": "assets/photos/_demo/local-test-01.png",
+      "title": "初入大学",
+      "description": "LOCAL TEST 01 — locally generated calibration card, not a personal photograph.",
+      "photographer": "Local synthetic test material"
+    },
+    {
+      "id": "local-test-02",
+      "src": "assets/photos/_demo/local-test-02.png",
+      "title": "第一次军训",
+      "description": "LOCAL TEST 02 — locally generated calibration card, not a personal photograph.",
+      "photographer": "Local synthetic test material"
+    },
+    {
+      "id": "local-test-03",
+      "src": "assets/photos/_demo/local-test-03.png",
+      "title": "与朋友相聚",
+      "description": "LOCAL TEST 03 — locally generated calibration card, not a personal photograph.",
+      "photographer": "Local synthetic test material"
+    },
+    {
+      "id": "local-test-04",
+      "src": "assets/photos/_demo/local-test-04.png",
+      "title": "校园日常",
+      "description": "LOCAL TEST 04 — locally generated calibration card, not a personal photograph.",
+      "photographer": "Local synthetic test material"
+    },
+    {
+      "id": "local-test-05",
+      "src": "assets/photos/_demo/local-test-05.png",
+      "title": "难忘的瞬间",
+      "description": "LOCAL TEST 05 — locally generated calibration card, not a personal photograph.",
+      "photographer": "Local synthetic test material"
+    }
+  ]
+}

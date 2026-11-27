@@ -1,0 +1,13 @@
+# Personal albums, identity, uploads and backups
+/dist/photos.json
+/dist/stories.json
+/dist/couple.json
+/dist/assets/photos/*
+!/dist/assets/photos/_demo/
+/dist/assets/photos/_demo/*
+!/dist/assets/photos/_demo/local-test-0[1-5].png
+/work/
+/outputs/
+/.photo-import.lock
+**/__pycache__/
+node_modules/

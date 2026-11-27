@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#03040a">
+  <meta name="description" content="A waterfall of light. Every strand is a story; every falling glint is a moment.">
+  <title>Undertow</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2303040a'/%3E%3Cpath d='M9 6v19M13 6v21M16 6v22M19 6v21M23 6v19' stroke='%237d8cff' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./importer.css">
+  <link rel="stylesheet" href="./timeline-picker.css">
+</head>
+<body>
+  <canvas id="stream" tabindex="0" aria-label="A curtain of light made of stories. Every thread is a story. Use left and right arrows to move between threads and Enter to open one. Scroll or pinch to zoom."></canvas>
+  <p id="opening-copy" lang="zh-CN" aria-hidden="true" hidden>原来，所有经过，都在靠近你。</p>
+  <button id="opening-skip" type="button" lang="zh-CN" hidden>跳过开场<span aria-hidden="true"> ↗</span></button>
+  <button id="opening-replay" type="button" lang="zh-CN" hidden>重播开场<span aria-hidden="true"> ↻</span></button>
+  <button id="photo-import-open" type="button" lang="zh-CN"><span aria-hidden="true">＋</span>导入照片</button>
+  <button id="timeline-open" type="button" lang="zh-CN"><span aria-hidden="true">⌁</span>追溯时光线</button>
+  <header id="couple-identity" lang="zh-CN" hidden>
+    <p class="couple-eyebrow">OUR STORY</p>
+    <h1 class="couple-names"><span data-couple-name="0">你</span><span class="couple-amp" aria-hidden="true">&amp;</span><span class="sr-only">与</span><span data-couple-name="1">我</span></h1>
+    <p class="couple-caption">我们的相册</p>
+    <p class="couple-subtitle" data-couple-subtitle>从相遇那天起</p>
+    <p class="couple-date" data-couple-date hidden></p>
+  </header>
+  <p id="error" role="alert" hidden></p>
+  <div id="recovery" hidden>
+    <button id="reload-renderer" type="button" hidden>Reload renderer</button>
+    <a id="demo-link" href="?demo=1" hidden>Open local test preview</a>
+    <small>The test preview uses a separate local catalog with labelled synthetic images.</small>
+  </div>
+  <p id="demo-notice" hidden>Local test preview · synthetic images</p>
+  <div id="loader" aria-hidden="true"><i></i></div>
+  <div id="meter" aria-hidden="true"><i></i></div>
+  <div id="cursor" aria-hidden="true"></div>
+  <p id="announce" class="sr-only" aria-live="polite"></p>
+
+  <section id="story" role="dialog" aria-modal="true" aria-labelledby="story-title" hidden>
+    <div class="story-backdrop" aria-hidden="true"></div>
+    <button class="story-side prev" type="button" aria-label="Previous thread"></button>
+    <button class="story-side next" type="button" aria-label="Next thread"></button>
+    <div class="story-thread" aria-hidden="true"></div>
+    <div class="story-flow"><div class="strip"></div></div>
+    <button class="story-back" type="button" aria-label="Back to the waterfall">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></svg>
+    </button>
+    <p class="story-title" id="story-title"></p>
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
+      <button class="lightbox-close" type="button" aria-label="Close photograph">×</button>
+      <img alt="">
+      <p class="lb-cap"></p>
+    </div>
+  </section>
+
+  <dialog id="photo-import" lang="zh-CN" aria-labelledby="import-heading" aria-describedby="import-intro">
+    <header class="import-header">
+      <div><p class="import-eyebrow">OUR MOMENTS</p><h2 id="import-heading">将瞬间，放进光里</h2></div>
+      <button id="import-close" type="button" aria-label="关闭照片导入">×</button>
+      <p id="import-intro">选好照片，写下故事。照片只保存在这台电脑。</p>
+    </header>
+    <form id="photo-import-form" novalidate>
+      <div class="import-content">
+        <p id="import-status" role="status" aria-live="polite">正在连接本地相册…</p>
+        <p id="import-note" class="import-note" hidden></p>
+        <div class="import-story-fields">
+          <label id="import-target-label" hidden>放进哪条故事<select id="import-story-target"><option value="">新建故事</option></select></label>
+          <label>故事名称<input id="import-story-title" type="text" maxlength="120" value="我们的故事" autocomplete="off" required></label>
+        </div>
+        <div class="import-picker">
+          <div><strong>选一些想留住的瞬间</strong><p id="import-capacity">每条故事最多8张，按这里的顺序展开。</p></div>
+          <button id="import-choose" type="button" disabled>选择照片<span aria-hidden="true"> ↗</span></button>
+          <input id="import-files" class="sr-only" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.avif,image/jpeg,image/png,image/webp,image/avif" tabindex="-1" aria-label="选择要导入的照片">
+        </div>
+        <p class="import-size-note">支持 JPG、PNG、WebP、AVIF。自动优化展示尺寸，原文件保留。</p>
+        <p id="import-error" role="alert" hidden></p>
+        <ol id="import-photos" aria-label="照片顺序"></ol>
+        <p id="import-empty">照片会沿着光流，一张接一张展开。</p>
+      </div>
+      <footer class="import-footer"><p id="import-progress" aria-live="polite"></p><div><button id="import-cancel" type="button">取消</button><button id="import-save" type="submit" disabled>导入并保存<span aria-hidden="true"> ↗</span></button></div></footer>
+    </form>
+    <section id="import-success" hidden aria-live="polite">
+      <span class="import-success-mark" aria-hidden="true">✓</span><h3>故事已放进光里</h3><p id="import-result"></p>
+      <div><a id="import-view-story" href="#">查看故事 ↗</a><a id="import-view-curtain" href="#">回到光幕</a></div>
+    </section>
+  </dialog>
+  <dialog id="timeline-picker" lang="zh-CN" aria-labelledby="timeline-heading" aria-describedby="timeline-intro">
+    <header class="timeline-header">
+      <p class="timeline-eyebrow">FOLLOW THE LIGHT</p>
+      <h2 id="timeline-heading">选择一条时光线</h2>
+      <button id="timeline-close" type="button" aria-label="关闭时光线选择">×</button>
+      <p id="timeline-intro">选中一段回忆，让光带你回到那一天。</p>
+    </header>
+    <div class="timeline-content">
+      <label class="timeline-search-label"><span class="sr-only">寻找时光线</span><input id="timeline-search" type="search" placeholder="寻找故事名称或日期" autocomplete="off" maxlength="120"></label>
+      <p id="timeline-summary" role="status" aria-live="polite">正在等待光幕展开…</p>
+      <p id="timeline-demo" hidden>当前为本地测试预览，这里的故事使用测试素材。</p>
+      <ol id="timeline-list" aria-label="我的时光线"></ol>
+      <div id="timeline-empty" hidden><p>还没有自己的时光线，先把想留住的瞬间放进来。</p><button id="timeline-import" type="button">导入照片，建立时光线 <span aria-hidden="true">↗</span></button></div>
+      <p id="timeline-no-match" hidden>还没有找到这段回忆，试试其他名称或日期。</p>
+      <details id="timeline-number-details">
+        <summary>按光束编号定位</summary>
+        <form id="timeline-number-form" novalidate>
+          <label for="timeline-number">光束编号 <span>1–2400</span></label>
+          <div><input id="timeline-number" type="number" inputmode="numeric" min="1" max="2400" step="1" placeholder="输入编号" autocomplete="off"><button id="timeline-number-go" type="submit">追溯 <span aria-hidden="true">↗</span></button></div>
+          <p id="timeline-number-error" role="alert" hidden></p>
+        </form>
+      </details>
+    </div>
+    <footer class="timeline-footer">每一束光，都是一段值得回去的时光。</footer>
+  </dialog>
+  <aside id="timeline-tracing" lang="zh-CN" hidden>
+    <div><span class="timeline-tracing-mark" aria-hidden="true"></span><p id="timeline-tracing-text" role="status" aria-live="polite"></p></div>
+    <button id="timeline-cancel" type="button">取消追溯</button>
+  </aside>
+  <script type="module" src="./js/importer.js"></script>
+  <script type="module" src="./js/timeline-picker.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
